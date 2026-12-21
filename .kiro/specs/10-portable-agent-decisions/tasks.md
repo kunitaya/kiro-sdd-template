@@ -63,7 +63,7 @@ unmet gate.
 
 | Task | Verified result and evidence | Remaining work |
 | --- | --- | --- |
-| Spec | Baseline `54cf3ec` includes #7 via #8. No pending dependency on #9. | Confirm publication and independent decision. |
+| Spec | Baseline `54cf3ec` includes #7 via #8. No pending dependency on #9. | See the publication and review records below. |
 
 On resume confirm authority and workspace, compare actual state to recorded evidence and continue only outstanding
 work. Keep evidence tied to its original target. A checked authorization gate does not start a task.
@@ -83,15 +83,23 @@ and hook events remain unverified. No implementation or acceptance walkthrough i
 ### Delivery checkpoints
 
 - Owning Issue: [#10](https://github.com/kunitaya/kiro-sdd-template/issues/10)
-- Draft PR: pending publication.
+- Draft PR: [#11](https://github.com/kunitaya/kiro-sdd-template/pull/11) against `main`.
 
 #### Spec publication and independent approval
 
 - [x] Complete the Quick Spec artifacts and metadata.
 - [x] Check format, references, graph, Markdown and configuration. Record unavailable diagnostics.
-- [ ] Publish the Spec on the dedicated branch and verify the Draft PR and owning Issue.
-- [ ] Handle configured supplemental review and record its actual state.
+- [x] Publish the Spec on the dedicated branch and verify the Draft PR and owning Issue.
+- [x] Handle configured supplemental review and record its actual state.
 - [ ] Obtain independent implementation authorization and synchronize Task 1.
+
+Verified the four original Spec files at `0c27e7ebede5157882d50f02641a341a101d5f11` on Draft PR #11, linked to #10.
+The operator authorized GitHub publication of this Spec and its review record. Local Git hooks did not run.
+Branch updates use the expected parent SHA, an explicit path check and a non-force update.
+
+At `0c27e7e`, GitHub showed no review requests, submissions, review comments, commit statuses or PR workflow runs.
+No supplemental reviewer was identified for this Draft checkpoint. The status check is complete. Supplemental
+review remains unconfirmed and supplies no PASS.
 
 #### Implementation and validation
 
