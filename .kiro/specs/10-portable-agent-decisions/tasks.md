@@ -29,7 +29,7 @@ defined by Task 3 and Task 5 validates the integrated entry points. Serialize ed
   - Record the reviewed revision, URL and explicit authorization. Resolve blockers and synchronize this checkbox
     and the authorization checkpoint in one update. Neither author checks nor automated reviews grant approval.
 
-- [ ] 2. Put Ready before review and preserve reviewed delivery
+- [x] 2. Put Ready before review and preserve reviewed delivery
   - Depends on Task 1. The operator explicitly authorized only this correction through
     GitHub after independent reapproval, excepting local READY, Git hooks and native task start for this work.
     Do not claim those events. No other implementation task, archival or merge is authorized by this exception.
@@ -76,7 +76,7 @@ defined by Task 3 and Task 5 validates the integrated entry points. Serialize ed
 | Spec | Baseline `54cf3ec` includes #7 via #8. No pending dependency on #9. | See the publication and review records below. |
 | Prior gate | [Original PASS](https://github.com/kunitaya/kiro-sdd-template/pull/11#issuecomment-7901355792) at `ac3722428aabd6ae6c0305c71e342b792e9a42b4`. | Superseded for implementation by the material change to the order and scope. |
 | 1 | [Revised Spec PASS](https://github.com/kunitaya/kiro-sdd-template/pull/11#issuecomment-7902062695) at `b75805df41db25d09531f7c8943cde0333d19cc7` after [Code Review](https://github.com/kunitaya/kiro-sdd-template/pull/11#issuecomment-7901976518) and [Security Review](https://github.com/kunitaya/kiro-sdd-template/pull/11#issuecomment-7902029747) completed without new findings. | Only Task 2 authorized. Former unstarted Tasks 2–4 are now 3–5. |
-| 2 | Ready checks, delivery recovery and six guidance files updated. See validation below. | Awaiting supplemental and bounded independent review. |
+| 2 | [Independent PASS for Task 2 only](https://github.com/kunitaya/kiro-sdd-template/pull/11#issuecomment-7902425687) at `378a062ee131f3063da635b0cbc0be5f8d968c96` after [Code Review](https://github.com/kunitaya/kiro-sdd-template/pull/11#issuecomment-7902376430) and [Security Review](https://github.com/kunitaya/kiro-sdd-template/pull/11#issuecomment-7902407142) completed without new findings. Resolved the [publication blocker](https://github.com/kunitaya/kiro-sdd-template/pull/11#issuecomment-7902305351) reported against `998830c`. | Tasks 3–5 remain on hold. Final Issue review and delivery remain open. |
 
 On resume confirm authority and workspace, compare actual state to recorded evidence and continue only outstanding
 work. Keep evidence tied to its original target. A checked authorization gate does not start a task.
@@ -93,8 +93,10 @@ engine with the repository configuration. Structural checks cover the five task 
 all 24 acceptance criteria, owner paths and public content. The editor UI, native task recognition, scheduling
 and hook events remain unverified. The 18 adoption walkthroughs remain pending.
 
-Task 2 used the operator's exception. A Python 3.12 in-memory unittest run of the proposed helper and test
-sources passed all 10 tests with Git, GitHub and filesystem boundaries mocked. No live delivery was attempted.
+Task 2 used the operator's exception. Python 3.12 ran the helper and tests in memory with Git, GitHub and
+filesystem boundaries mocked. All 10 initial tests passed at `998830c`. Separate checks reproduced an unsafe
+push if local HEAD moved during either PR query before publication. At `378a062`, both pushes use a verified SHA
+and stop on detected drift. All 12 tests passed, including both regressions. No live delivery ran.
 Checked the two review routes, archive order, marker counts, references, bilingual procedures and Markdownlint
 on changed guidance. The remaining Issue tasks and final review are open.
 
