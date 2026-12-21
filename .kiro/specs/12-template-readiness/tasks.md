@@ -51,7 +51,7 @@ Check independent document pairs in parallel where useful. Do not run across an 
 
 | Item | Evidence | Remaining work |
 | --- | --- | --- |
-| Spec | Baseline `54cf3ec` contains an active Python/uv diagnostic and rejects placeholder configuration. | Publish and obtain independent review. |
+| Spec | Baseline `54cf3ec` contains an active Python/uv diagnostic and rejects placeholder configuration. | Obtain independent review. |
 
 Reconcile the actual worktree, permissions, changes and evidence on resume. Before implementation, obtain a
 separate operator mandate and verify current prerequisites. If the existing procedure cannot establish READY,
@@ -64,20 +64,27 @@ and limits of reused checks. Keep actual native events separate from document in
 
 ### Automated validation
 
-Record Spec format, Markdown, configuration, references and graph results at publication. Native UI behavior,
-workspace readiness, hook execution and implementation walkthroughs remain unverified.
+Verified the four published files at `98b71bc3a7d8cb7e6b1ab539cc1df9e4f640c4e5` on Draft PR #13.
+Kiro feature-format validation offline and Markdownlint 0.42.2 with the repository configuration returned
+zero diagnostics. Checked metadata, all 11 criteria against properties and tasks, three waves, delivery markers,
+owner paths and the current hook JSON. The operator allowed GitHub publication for the Spec and its review
+record. Branch updates verified expected parent, paths and content. Local Git hooks did not run.
+
+At `98b71bc`, no supplemental reviewer was identified for the Draft checkpoint. GitHub showed no review
+requests, submissions, comments, commit statuses or PR workflow runs. Supplemental review remains unconfirmed.
+Native UI behavior, workspace readiness, hook execution and implementation walkthroughs remain unverified.
 
 ### Delivery checkpoints
 
 - Owning Issue: [#12](https://github.com/kunitaya/kiro-sdd-template/issues/12)
-- Draft PR: pending publication.
+- Draft PR: [#13](https://github.com/kunitaya/kiro-sdd-template/pull/13) against `main`.
 
 #### Spec publication and independent approval
 
 - [x] Complete the Quick Spec artifacts and metadata.
 - [x] Validate format, references, graph, Markdown and configuration. Identify unavailable diagnostics.
-- [ ] Publish the Spec and verify the dedicated branch, Draft PR and Issue linkage.
-- [ ] Check configured supplemental review and record the actual state.
+- [x] Publish the Spec and verify the dedicated branch, Draft PR and Issue linkage.
+- [x] Check configured supplemental review and record the actual state.
 - [ ] Obtain Independent Spec Review authorization and synchronize Task 1.
 
 #### Implementation and validation
