@@ -150,7 +150,7 @@ when checked. Supplemental review remains unconfirmed.
 
 #### Independent review and final delivery
 
-- [ ] Independent Code / Requirements Review PASS. <!-- final-review -->
+- [x] Independent Code / Requirements Review PASS. <!-- final-review -->
 - [ ] Finalize reviewed Spec delivery under the operator-approved exception for #8. <!-- finalize-spec -->
 
 Merge remains an operator/human action unless explicitly delegated.
