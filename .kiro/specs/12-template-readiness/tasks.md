@@ -22,7 +22,7 @@ Check independent document pairs in parallel where useful. Do not run across an 
 
 ## Tasks
 
-- [ ] 1. IMPLEMENTATION-AUTHORIZATION GATE
+- [x] 1. IMPLEMENTATION-AUTHORIZATION GATE
   - Obtain Independent Spec Review of the published requirements, design, invariants and plan.
   - Record the revision, decision and link. Resolve blockers. Update this checkbox and the authorization
     checkpoint together on explicit independent PASS. The operator's current scope ends at Spec review.
@@ -51,7 +51,8 @@ Check independent document pairs in parallel where useful. Do not run across an 
 
 | Item | Evidence | Remaining work |
 | --- | --- | --- |
-| Spec | Baseline `54cf3ec` contains an active Python/uv diagnostic and rejects placeholder configuration. | Obtain independent review. |
+| Spec | Baseline `54cf3ec` contains an active Python/uv diagnostic and rejects placeholder configuration. | Publication verified. |
+| 1 | [Independent Spec Review](https://github.com/kunitaya/kiro-sdd-template/pull/13#issuecomment-7901695583) granted PASS at `e2c371c1378aaae0c657f22e07c78bf8aaec748d`. | Spec gate satisfied. Implementation remains on hold pending a separate mandate, workspace readiness, applicable permissions and native starts. |
 
 Reconcile the actual worktree, permissions, changes and evidence on resume. Before implementation, obtain a
 separate operator mandate and verify current prerequisites. If the existing procedure cannot establish READY,
@@ -85,7 +86,7 @@ Native UI behavior, workspace readiness, hook execution and implementation walkt
 - [x] Validate format, references, graph, Markdown and configuration. Identify unavailable diagnostics.
 - [x] Publish the Spec and verify the dedicated branch, Draft PR and Issue linkage.
 - [x] Check configured supplemental review and record the actual state.
-- [ ] Obtain Independent Spec Review authorization and synchronize Task 1.
+- [x] Obtain Independent Spec Review authorization and synchronize Task 1.
 
 #### Implementation and validation
 
