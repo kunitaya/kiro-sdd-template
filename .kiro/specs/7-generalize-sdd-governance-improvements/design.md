@@ -2,7 +2,9 @@
 
 ## Overview
 
-This change updates the generic SDD template by moving reusable process knowledge from a production-adopting repository into the existing generic owners. It intentionally does not mirror production files. The design keeps each rule in the narrowest existing owner and updates artifact templates only where they must expose or consume that rule.
+This change updates the generic SDD template by moving reusable process knowledge from a production-adopting
+repository into the existing generic owners. It intentionally does not mirror production files. The design keeps each
+rule in the narrowest existing owner and updates artifact templates only where they must expose or consume that rule.
 
 ## Architecture
 
@@ -21,7 +23,8 @@ AGENTS.md
   -> reusable bounded prompt surface
 ```
 
-Do not expand `AGENTS.md` unless a new repository-wide rule cannot be owned safely by an existing steering file. For this Issue, all new detail fits existing steering/template owners, so `AGENTS.md` remains unchanged.
+Do not expand `AGENTS.md` unless a new repository-wide rule cannot be owned safely by an existing steering file. For
+this Issue, all new detail fits existing steering/template owners, so `AGENTS.md` remains unchanged.
 
 ### Responsibility mapping
 
@@ -39,11 +42,13 @@ Do not expand `AGENTS.md` unless a new repository-wide rule cannot be owned safe
 | Living-doc vs Spec-history behavior | `.kiro/steering/documentation-policy.md` |
 | Design/requirements native scaffolding | `.kiro/specs/_templates/design.md`, `.kiro/specs/_templates/requirements.md` |
 
-No mandatory generic PostTaskExec lint hook is added because the production hook encodes Python/project-specific commands.
+No mandatory generic PostTaskExec lint hook is added because the production hook encodes Python/project-specific
+commands.
 
 ## Components and Interfaces
 
-No source-code API or product interface changes are introduced. The changed interfaces are development-process contracts consumed by Kiro/agents and humans:
+No source-code API or product interface changes are introduced. The changed interfaces are development-process
+contracts consumed by Kiro/agents and humans:
 
 - steering guidance contracts;
 - Spec artifact templates;
@@ -61,31 +66,37 @@ Not applicable — no persistence/schema model is changed.
 
 **Validates: Requirements 1.1, 1.2, 1.3, 1.4, 1.5**
 
-Durable task state plus actual file/diff/evidence inspection must determine resumption. Parent agents retain integration authority and do not replay verified child work merely because the parent checkbox remains incomplete.
+Durable task state plus actual file/diff/evidence inspection must determine resumption. Parent agents retain
+integration authority and do not replay verified child work merely because the parent checkbox remains incomplete.
 
 ### Property 2: Validation scope matches execution scope
 
 **Validates: Requirements 1.5, 1.6, 1.7, 2.1, 4.1, 4.2, 4.3, 4.4**
 
-A child/slice receives focused validation; parent integration adds cross-slice evidence; final gates run broad checks where required. Evidence reuse remains revision-truthful and never converts an unavailable check into PASS.
+A child/slice receives focused validation; parent integration adds cross-slice evidence; final gates run broad checks
+where required. Evidence reuse remains revision-truthful and never converts an unavailable check into PASS.
 
 ### Property 3: Lifecycle state is synchronized and cannot cross unsatisfied external gates
 
 **Validates: Requirements 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7**
 
-`tasks.md` remains the durable lifecycle state owner. Actual approval/publication changes update its corresponding checkpoint state in the same action. External gates are represented explicitly rather than encoded as artificial task ordering.
+`tasks.md` remains the durable lifecycle state owner. Actual approval/publication changes update its corresponding
+checkpoint state in the same action. External gates are represented explicitly rather than encoded as artificial task
+ordering.
 
 ### Property 4: Workflow kind is not inferred from risk alone
 
 **Validates: Requirements 5.1, 5.2, 5.3**
 
-A defect remains a Bugfix workflow even when Tier 1 / Standard review is warranted. Risk controls review depth, not the semantic entry workflow.
+A defect remains a Bugfix workflow even when Tier 1 / Standard review is warranted. Risk controls review depth, not
+the semantic entry workflow.
 
 ### Property 5: Genericization does not import adopter-specific policy
 
 **Validates: Requirements 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7**
 
-New text must express reusable process behavior without mailbox/PII/forensic domain assumptions, Python-only commands, production repository IDs, or chronological operational evidence.
+New text must express reusable process behavior without mailbox/PII/forensic domain assumptions, Python-only commands,
+production repository IDs, or chronological operational evidence.
 
 #### Adversarial counterexample matrix
 
@@ -111,7 +122,8 @@ Policy/tooling limitations remain explicit:
 
 ### Stage-appropriate validation plan / evidence
 
-This is documentation/governance work. Validation should establish internal cross-reference and Markdown correctness rather than run adopting-project source tests.
+This is documentation/governance work. Validation should establish internal cross-reference and Markdown correctness
+rather than run adopting-project source tests.
 
 Minimum sufficient evidence:
 
@@ -120,7 +132,8 @@ Minimum sufficient evidence:
 3. verify required referenced files/headings/markers exist through direct inspection/search;
 4. inspect final diff for unintended `AGENTS.md`, hook, permission, or runtime-specific changes.
 
-Stop once the artifact set is internally consistent, applicable lint/checks pass or unavailable checks are truthfully recorded, and no BLOCKING policy contradiction remains.
+Stop once the artifact set is internally consistent, applicable lint/checks pass or unavailable checks are truthfully
+recorded, and no BLOCKING policy contradiction remains.
 
 ### Unit Tests
 
@@ -132,8 +145,10 @@ Not applicable — no data-processing implementation is changed.
 
 ### Integration / Runtime Tests
 
-Use static/document validation only for this Issue. Do not require Kiro product-runtime certification for these text changes unless a concrete changed rule depends on undocumented runtime behavior.
+Use static/document validation only for this Issue. Do not require Kiro product-runtime certification for these text
+changes unless a concrete changed rule depends on undocumented runtime behavior.
 
 ## Documentation Impact
 
-The changed steering and templates are themselves the documentation impact. README updates are needed only if a user-facing repository capability or setup step changes; no such new capability is introduced here.
+The changed steering and templates are themselves the documentation impact. README updates are needed only if a
+user-facing repository capability or setup step changes; no such new capability is introduced here.
