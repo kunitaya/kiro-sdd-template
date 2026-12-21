@@ -104,7 +104,7 @@ items only when actually completed and record concise revision/evidence links. L
 synchronized with the real gate state.
 
 - Owning Issue: `#<number>`
-- Draft PR: `<link; the PR must link/close the owning Issue according to repository policy>`
+- PR: `<link; the PR must link/close the owning Issue according to repository policy>`
 - Task completion / validation evidence and remaining gates: `<concise record or links>`
 
 #### Inter-phase reviews
@@ -125,8 +125,8 @@ Retain only review stops required by the selected workflow.
 - [ ] Complete the workflow's required artifact set and native metadata.
 - [ ] Validate Spec format, references, task/graph consistency, and applicable Markdown/config checks; record
   unavailable diagnostics truthfully.
-- [ ] Commit/push the Spec on the dedicated branch and create/update the same Draft PR; verify the published state and
-  owning-Issue linkage.
+- [ ] Publish the Spec on its dedicated branch. Verify the owning PR, head and Issue linkage. Mark the Draft Ready
+  for review or confirm the PR is already Ready at the intended revision.
 - [ ] Request/handle configured supplemental automated review truthfully, distinguishing pending, completed, and
   unavailable/quota states; use any configured fallback only at the same supplemental authority level.
 - [ ] Obtain Independent Spec Review implementation authorization; record revision/outcome and check Task 1 in the
@@ -138,8 +138,8 @@ Retain only review stops required by the selected workflow.
 - [ ] Complete authorized implementation tasks with sufficient evidence.
 - [ ] Complete required final automated validation; record commands, revision, results, reused evidence, and justified
   limitations.
-- [ ] Commit/push implementation on the same branch, update the same Draft PR, and complete required supplemental
-  review handling.
+- [ ] Publish implementation on the same branch and PR. Confirm Ready state and handle each configured supplemental
+  review for the implementation revision before independent review. Record the revision, status and disposition.
 
 #### Independent review and final delivery
 
@@ -164,11 +164,11 @@ From the owning repository root:
 ```
 
 `--check` performs read-only preflight. The helper must fail closed if review evidence, branch/PR state, completion
-checkboxes, clean reviewed state, Git safety controls, or archive/Ready ordering are not satisfied. It performs only
-the reviewed mechanical delivery transition; it never decides that a review passed.
+checkboxes, clean reviewed state, Git safety controls or an open Ready PR cannot be verified. It performs only
+the reviewed archive and completion steps. It never promotes the PR or decides that a review passed.
 
 The finalization helper is outside the native `tasks.md` implementation graph and must not be run through `Start Task`
 / `Run all Tasks`. If finalization fails, fix the reported prerequisite and rerun the same operation; do not use
-force/reset or manually imitate only part of the archive/Ready sequence.
+force/reset or manually imitate only part of the archive and completion sequence.
 
 Merge remains an operator/human action unless explicitly delegated.

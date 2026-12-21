@@ -76,6 +76,7 @@ defined by Task 3 and Task 5 validates the integrated entry points. Serialize ed
 | Spec | Baseline `54cf3ec` includes #7 via #8. No pending dependency on #9. | See the publication and review records below. |
 | Prior gate | [Original PASS](https://github.com/kunitaya/kiro-sdd-template/pull/11#issuecomment-7901355792) at `ac3722428aabd6ae6c0305c71e342b792e9a42b4`. | Superseded for implementation by the material change to the order and scope. |
 | 1 | [Revised Spec PASS](https://github.com/kunitaya/kiro-sdd-template/pull/11#issuecomment-7902062695) at `b75805df41db25d09531f7c8943cde0333d19cc7` after [Code Review](https://github.com/kunitaya/kiro-sdd-template/pull/11#issuecomment-7901976518) and [Security Review](https://github.com/kunitaya/kiro-sdd-template/pull/11#issuecomment-7902029747) completed without new findings. | Only Task 2 authorized. Former unstarted Tasks 2–4 are now 3–5. |
+| 2 | Ready checks, delivery recovery and six guidance files updated. See validation below. | Awaiting supplemental and bounded independent review. |
 
 On resume confirm authority and workspace, compare actual state to recorded evidence and continue only outstanding
 work. Keep evidence tied to its original target. A checked authorization gate does not start a task.
@@ -90,7 +91,12 @@ claims. Recheck missing or invalidated evidence and mandatory gates. No applicat
 Spec checks use the installed Kiro feature-format validators offline and the bundled Markdownlint 0.42.2
 engine with the repository configuration. Structural checks cover the five task waves, unique delivery markers,
 all 24 acceptance criteria, owner paths and public content. The editor UI, native task recognition, scheduling
-and hook events remain unverified. No implementation or acceptance walkthrough is claimed.
+and hook events remain unverified. The 18 adoption walkthroughs remain pending.
+
+Task 2 used the operator's exception. A Python 3.12 in-memory unittest run of the proposed helper and test
+sources passed all 10 tests with Git, GitHub and filesystem boundaries mocked. No live delivery was attempted.
+Checked the two review routes, archive order, marker counts, references, bilingual procedures and Markdownlint
+on changed guidance. The remaining Issue tasks and final review are open.
 
 ### Delivery checkpoints
 

@@ -224,19 +224,25 @@ installed Kiro version exposes the required diagnostics, run them for Spec chang
 
 ## 6. Publish and review
 
-Use the same dedicated branch and Draft PR throughout one change.
+Use the same branch and PR for the Spec and implementation. Follow `#sdd-workflow`
+and `#review` at each review checkpoint.
 
-For Spec-driven work, the detailed gate sequence belongs to `.kiro/specs/README.md` and
-`#review`. At an operational level:
+1. Publish the target and verify the open PR, repository, base, branch and head SHA.
+2. When authorized, mark the Draft Ready for review. Confirm Ready and the same head.
+   If already Ready, leave it Ready.
+3. Check the configured supplemental reviews. Here, Ready triggers Codex Code Review
+   and Security Review. Verify each result against its SHA. For a missing review,
+   post the corresponding command alone in a separate PR comment, `@codex review`
+   or `@codex security review`. Confirm the service and revision in the response.
+   Record pending or unavailable results accurately and respect required holds.
+4. Assess findings, fix confirmed blockers and recheck affected claims. Obtain the
+   independent decision for this stage. A Ready PR and automated results grant no
+   approval. Reassess late findings and changed revisions under `#review`.
 
-1. publish the reviewable Spec or implementation revision;
-2. obtain the required independent review;
-3. resolve BLOCKING findings;
-4. revalidate only evidence invalidated by the correction;
-5. keep optional improvements separate from gate-blocking work.
-
-Automated reviewers are supplemental evidence only. Unavailable quota or service state
-is not PASS.
+After Spec authorization, use native task execution. After implementation and
+validation, repeat these steps on the implementation revision. Direct Change uses
+the code review path and proceeds to human merge after independent PASS without
+archiving a Spec.
 
 ## 7. Finalize a reviewed Spec
 
@@ -251,8 +257,10 @@ the concrete PASS record URL:
   --review-url <independent-pass-url>
 ```
 
-The finalizer owns the mechanical archive/Ready transition and recovery from its
-recognized partial states. Do not reproduce those state transitions manually.
+The finalizer requires an open Ready PR. It publishes and verifies the reviewed
+archive, then the completion record. It never marks the PR Ready. If the PR returns
+to Draft or the head changes unexpectedly, inspect the state and reconcile review
+evidence before retrying the same command. Do not recreate partial steps manually.
 
 Merge remains a human/operator action unless explicitly delegated.
 

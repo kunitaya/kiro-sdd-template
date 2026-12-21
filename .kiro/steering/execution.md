@@ -176,11 +176,11 @@ Normal publication sequence:
 ```text
 inspect -> edit -> focused validation -> final required validation
 -> inspect diff/status -> stage intended files -> commit -> non-force push
--> create/update the owning Draft PR -> verify published state
+-> create/update the owning PR -> verify published state -> follow #sdd-workflow review entry
 ```
 
 Do not create duplicate PRs for the same Issue/branch merely because a later phase is
-starting. Spec and implementation normally remain in one Draft PR.
+starting. Keep the same PR through Spec and implementation review.
 
 Merge is not part of ordinary agent publication unless explicitly delegated.
 
@@ -219,7 +219,8 @@ gate.
 ## Final Spec delivery
 
 `scripts/finalize-spec` is an intentionally narrow reviewed-state transition. It must be
-run from repository root after Independent Code / Requirements Review PASS with:
+run from the repository root on the open Ready PR after Independent Code / Requirements
+Review PASS with:
 
 - full reviewed commit SHA;
 - concrete PASS comment/review URL;
@@ -227,8 +228,8 @@ run from repository root after Independent Code / Requirements Review PASS with:
 - active Spec directory name.
 
 Use `--check` for read-only preflight. Do not manually imitate only part of the helper's
-archive/Ready sequence when the repository policy requires the helper, because doing so
+archive and completion sequence when the repository policy requires the helper, because doing so
 can break the reviewed-state and ordering guarantees.
 
-The helper never merges. Merge remains the operator/human action unless explicitly
-delegated.
+The helper verifies Ready state and never changes it or merges. Merge remains the
+operator's action unless explicitly delegated.
