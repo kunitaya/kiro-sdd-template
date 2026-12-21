@@ -32,37 +32,37 @@ concrete high-confidence updates already applied.
   - Update this checkbox and the authorization delivery checkpoint together when the actual approval is recorded. Do
     not self-complete the gate or start implementation while it is unchecked.
 
-- [ ] 2. Apply high-confidence generic workflow/execution improvements — traces to: Requirements 1, 2, 3, 4, 5
+- [x] 2. Apply high-confidence generic workflow/execution improvements — traces to: Requirements 1, 2, 3, 4, 5
   - Depends on: Task 1.
   - Outcome: update execution efficiency, task prompts, test validation cadence, SDD lifecycle/task state, and Bugfix
     workflow guidance using generic language and existing ownership boundaries.
   - Validation: focused Markdown/cross-reference inspection for the changed files; verify no project-specific
     commands/IDs/domain policy were introduced.
-  - [ ] 2.1 Update `.kiro/steering/execution-efficiency.md` with durable progress/resumption, parent responsibility,
+  - [x] 2.1 Update `.kiro/steering/execution-efficiency.md` with durable progress/resumption, parent responsibility,
     stall/retry boundaries, focused delegated validation, and expensive-check preservation guidance.
-  - [ ] 2.2 Update `.kiro/steering/task-prompt.md` and `templates/kiro-task-prompt.md` with explicit validation scope,
+  - [x] 2.2 Update `.kiro/steering/task-prompt.md` and `templates/kiro-task-prompt.md` with explicit validation scope,
     targeted lookup, bounded guidance-load preflight, and deterministic-check preference.
-  - [ ] 2.3 Update `.kiro/steering/test-development.md` with slice/parent/final/correction validation cadence and
+  - [x] 2.3 Update `.kiro/steering/test-development.md` with slice/parent/final/correction validation cadence and
     revision-truthful evidence reuse.
-  - [ ] 2.4 Update `.kiro/steering/sdd-workflow.md` and `.kiro/specs/_templates/tasks.md` with lifecycle-checkbox
+  - [x] 2.4 Update `.kiro/steering/sdd-workflow.md` and `.kiro/specs/_templates/tasks.md` with lifecycle-checkbox
     synchronization, explicit external gates, publication semantics, automated-review state handling, and
     final-delivery boundaries.
-  - [ ] 2.5 Update `.kiro/specs/_templates/bugfix.md` so workflow kind remains Bugfix for defect correction while
+  - [x] 2.5 Update `.kiro/specs/_templates/bugfix.md` so workflow kind remains Bugfix for defect correction while
     review tier/Spec kind carries rigor; strengthen numbered behavior/reproduction guidance.
 
-- [ ] 3. Selectively genericize review/source/document/template improvements — traces to: Requirement 6
+- [x] 3. Selectively genericize review/source/document/template improvements — traces to: Requirement 6
   - Depends on: Task 2.
   - Outcome: add only broadly reusable convergence/evidence/scale/documentation/template clarifications while keeping
     generic policy compact and adopter-neutral.
   - Validation: inspect the combined diff for duplicated policy, project-specific leakage, and ownership drift; run
     applicable Markdown/config checks with provisioned tools if available.
-  - [ ] 3.1 Update `.kiro/steering/review.md` with concise no-equivalent-reverification, applicability-scoped
+  - [x] 3.1 Update `.kiro/steering/review.md` with concise no-equivalent-reverification, applicability-scoped
     data-model checks, and reproducibility review checklist.
-  - [ ] 3.2 Update `.kiro/steering/source-development.md` with generic scale/performance checklist,
+  - [x] 3.2 Update `.kiro/steering/source-development.md` with generic scale/performance checklist,
     measure-before-optimize ordering, cohesive ownership principles, and over-engineering guardrails.
-  - [ ] 3.3 Update `.kiro/steering/documentation-policy.md` with explicit living-doc versus Issue-specific
+  - [x] 3.3 Update `.kiro/steering/documentation-policy.md` with explicit living-doc versus Issue-specific
     Spec-history treatment and rationale/chronology separation.
-  - [ ] 3.4 Update `.kiro/specs/_templates/design.md` and `.kiro/specs/_templates/requirements.md` only where concise
+  - [x] 3.4 Update `.kiro/specs/_templates/design.md` and `.kiro/specs/_templates/requirements.md` only where concise
     generic wording is needed to consume the updated steering; preserve native-compatible structure.
 
 ## Notes
@@ -72,13 +72,26 @@ concrete high-confidence updates already applied.
 | Task / child | Verified result and evidence | Remaining work / next action |
 | --- | --- | --- |
 | Spec | Published in [#8](https://github.com/kunitaya/kiro-sdd-template/pull/8) at `1db0945`. | Preserve the approved scope. |
-| 1 | [Independent Spec Review](https://github.com/kunitaya/kiro-sdd-template/pull/8#issuecomment-7900075846) authorized reconciliation. | Verify the proposed changes in #9 against Tasks 2 and 3. |
+| 1 | [Independent Spec Review](https://github.com/kunitaya/kiro-sdd-template/pull/8#issuecomment-7900075846) authorized reconciliation. | Reconciled after approval. |
+| 2 | Checked the seven execution, test, workflow and prompt files against Requirements 1–5. | Integrated. |
+| 3 | Checked the five review, source, documentation and design inputs against Requirement 6. | Integrated. |
 
 The requirements and design reviews both passed at `1db0945d9a8fa94c2aa38cd2527a644cb1824c30`. The independent review
 covers the specification. Its authorization applies from that decision onward.
 
-PR #9 already proposed the implementation separately. Reconcile its published contents into this branch, keep #8 as
-the sole delivery PR and record the actual execution path. Do not infer native task events from published files.
+PR #9 supplied an earlier proposal at `67f074947ed7810859b732d6f45e41f079429934`. After authorization, the operator
+requested consolidation in #8. This change reuses the published work under the recovery guidance in
+`#spec-task-execution`. The checkboxes record verified outcomes. Native task starts and hook activity for the earlier
+proposal are unverified.
+
+The reconciliation wraps long lines and quotes manual steering descriptions. It clarifies when the parent integrates
+delegated work, who explains the risk behind a broad validation request, when to request supplemental reviews and when
+to measure existing behavior.
+
+The operator authorized GitHub-based delivery for #8 only, conditional on an independent final PASS. Local Git and gh
+could not reach GitHub. This exception permits an archive commit, the Ready transition and a completion commit with
+revision and content checks. The local helper and Git hooks do not run through this path. Merge stays with the
+operator.
 
 ### Validation scope
 
@@ -119,7 +132,7 @@ review is unconfirmed.
 
 #### Implementation and validation
 
-- [ ] Complete authorized implementation tasks with sufficient evidence.
+- [x] Complete authorized implementation tasks with sufficient evidence.
 - [ ] Complete required final automated validation; record commands, revision, results, and justified limitations.
 - [ ] Commit/push implementation on the same branch, update the same Draft PR, and complete required supplemental
   review handling.
