@@ -25,7 +25,7 @@ unmet gate.
 
 ## Tasks
 
-- [ ] 1. IMPLEMENTATION-AUTHORIZATION GATE
+- [x] 1. IMPLEMENTATION-AUTHORIZATION GATE
   - Obtain an independent decision covering the published requirements, design, invariants and plan for #10.
   - Record the reviewed revision, URL and explicit authorization. Resolve blockers and synchronize this checkbox
     and the authorization checkpoint in one update. Neither author checks nor automated reviews grant approval.
@@ -64,6 +64,7 @@ unmet gate.
 | Task | Verified result and evidence | Remaining work |
 | --- | --- | --- |
 | Spec | Baseline `54cf3ec` includes #7 via #8. No pending dependency on #9. | See the publication and review records below. |
+| 1 | [Independent Spec Review](https://github.com/kunitaya/kiro-sdd-template/pull/11#issuecomment-7901355792) granted PASS and authorized implementation at `ac3722428aabd6ae6c0305c71e342b792e9a42b4`. | No implementation started. Confirm workspace readiness and a native Kiro start before execution. |
 
 On resume confirm authority and workspace, compare actual state to recorded evidence and continue only outstanding
 work. Keep evidence tied to its original target. A checked authorization gate does not start a task.
@@ -91,7 +92,7 @@ and hook events remain unverified. No implementation or acceptance walkthrough i
 - [x] Check format, references, graph, Markdown and configuration. Record unavailable diagnostics.
 - [x] Publish the Spec on the dedicated branch and verify the Draft PR and owning Issue.
 - [x] Handle configured supplemental review and record its actual state.
-- [ ] Obtain independent implementation authorization and synchronize Task 1.
+- [x] Obtain independent implementation authorization and synchronize Task 1.
 
 Verified the four original Spec files at `0c27e7ebede5157882d50f02641a341a101d5f11` on Draft PR #11, linked to #10.
 The operator authorized GitHub publication of this Spec and its review record. Local Git hooks did not run.
