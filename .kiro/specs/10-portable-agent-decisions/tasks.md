@@ -24,7 +24,7 @@ defined by Task 3 and Task 5 validates the integrated entry points. Serialize ed
 
 ## Tasks
 
-- [ ] 1. IMPLEMENTATION-AUTHORIZATION GATE
+- [x] 1. IMPLEMENTATION-AUTHORIZATION GATE
   - Obtain an independent decision covering the published requirements, design, invariants and plan for #10.
   - Record the reviewed revision, URL and explicit authorization. Resolve blockers and synchronize this checkbox
     and the authorization checkpoint in one update. Neither author checks nor automated reviews grant approval.
@@ -75,7 +75,7 @@ defined by Task 3 and Task 5 validates the integrated entry points. Serialize ed
 | --- | --- | --- |
 | Spec | Baseline `54cf3ec` includes #7 via #8. No pending dependency on #9. | See the publication and review records below. |
 | Prior gate | [Original PASS](https://github.com/kunitaya/kiro-sdd-template/pull/11#issuecomment-7901355792) at `ac3722428aabd6ae6c0305c71e342b792e9a42b4`. | Superseded for implementation by the material change to the order and scope. |
-| 1 | Reopened for Requirement 6. Previous unstarted Tasks 2–4 are now 3–5. | Review the revised Spec before Task 2. |
+| 1 | [Revised Spec PASS](https://github.com/kunitaya/kiro-sdd-template/pull/11#issuecomment-7902062695) at `b75805df41db25d09531f7c8943cde0333d19cc7` after [Code Review](https://github.com/kunitaya/kiro-sdd-template/pull/11#issuecomment-7901976518) and [Security Review](https://github.com/kunitaya/kiro-sdd-template/pull/11#issuecomment-7902029747) completed without new findings. | Only Task 2 authorized. Former unstarted Tasks 2–4 are now 3–5. |
 
 On resume confirm authority and workspace, compare actual state to recorded evidence and continue only outstanding
 work. Keep evidence tied to its original target. A checked authorization gate does not start a task.
@@ -102,8 +102,8 @@ and hook events remain unverified. No implementation or acceptance walkthrough i
 - [x] Complete the Quick Spec artifacts and metadata.
 - [x] Check format, references, graph, Markdown and configuration. Record unavailable diagnostics.
 - [x] Verify the Spec publication, branch, Ready PR and owning Issue.
-- [ ] Handle configured supplemental review and record its actual state.
-- [ ] Obtain independent implementation authorization and synchronize Task 1.
+- [x] Handle configured supplemental review and record its actual state.
+- [x] Obtain independent implementation authorization and synchronize Task 1.
 
 Verified the four original Spec files at `0c27e7ebede5157882d50f02641a341a101d5f11` on Draft PR #11, linked to #10.
 The operator explicitly permitted GitHub publication without local Git hooks for the original Spec and review
