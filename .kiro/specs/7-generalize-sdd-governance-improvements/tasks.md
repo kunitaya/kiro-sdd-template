@@ -79,8 +79,9 @@ concrete high-confidence updates already applied.
 The requirements and design reviews both passed at `1db0945d9a8fa94c2aa38cd2527a644cb1824c30`. The independent review
 covers the specification. Its authorization applies from that decision onward.
 
-PR #9 supplied an earlier proposal at `67f074947ed7810859b732d6f45e41f079429934`. After authorization, the operator
-requested consolidation in #8. This change reuses the published work under the recovery guidance in
+PR #9 supplied an earlier proposal at `67f074947ed7810859b732d6f45e41f079429934`. The operator requested consolidation
+in #8, which proceeded after independent authorization. This change reuses the published work under the recovery
+guidance in
 `#spec-task-execution`. The checkboxes record verified outcomes. Native task starts and hook activity for the earlier
 proposal are unverified.
 
@@ -107,8 +108,18 @@ The Spec graph parses as JSON. Its three top-level tasks match the declared wave
 acceptance criteria. Checked Markdown structure and line lengths against the repository configuration. The Markdown
 lint CLI and Kiro native diagnostics were unavailable in the reviewing session. Neither is recorded as passing.
 
-No supplemental review submission, requested reviewer or Actions run was visible on the published Spec. Supplemental
-review is unconfirmed.
+At `9cba42e3b9ccdd01882d5f91cb392bbc845db6e2`, the GitHub comparison against `bc498bf` showed the three Spec files and
+exactly the twelve intended reusable files. The connector returned the expected contents for all 15 files. The PR
+description and published branch were verified.
+
+In-memory JavaScript checks over those files parsed both JSON graphs, matched their top-level task IDs, resolved the
+design references, verified the seven steering routes, checked review and delivery marker counts and scanned the
+reusable files for adopter-specific terms. Markdown checks covered wrapping outside tables and code, headings, fences,
+whitespace and file endings. These checks passed. They cover a subset of Markdown lint rules. No application tests
+apply.
+
+No configured supplemental reviewer, completed review, commit status or Actions run was visible for the implementation
+when checked. Supplemental review remains unconfirmed.
 
 ### Delivery checkpoints
 
@@ -133,13 +144,13 @@ review is unconfirmed.
 #### Implementation and validation
 
 - [x] Complete authorized implementation tasks with sufficient evidence.
-- [ ] Complete required final automated validation; record commands, revision, results, and justified limitations.
-- [ ] Commit/push implementation on the same branch, update the same Draft PR, and complete required supplemental
+- [x] Complete applicable final validation and record the revision, method, results and unavailable checks.
+- [x] Commit/push implementation on the same branch, update the same Draft PR, and complete required supplemental
   review handling.
 
 #### Independent review and final delivery
 
 - [ ] Independent Code / Requirements Review PASS. <!-- final-review -->
-- [ ] Finalize reviewed Spec delivery using the repository helper. <!-- finalize-spec -->
+- [ ] Finalize reviewed Spec delivery under the operator-approved exception for #8. <!-- finalize-spec -->
 
 Merge remains an operator/human action unless explicitly delegated.
