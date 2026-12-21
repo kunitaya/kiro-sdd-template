@@ -151,6 +151,8 @@ when checked. Supplemental review remains unconfirmed.
 #### Independent review and final delivery
 
 - [x] Independent Code / Requirements Review PASS. <!-- final-review -->
-- [ ] Finalize reviewed Spec delivery under the operator-approved exception for #8. <!-- finalize-spec -->
+- [x] Finalize reviewed Spec delivery under the operator-approved exception for #8. <!-- finalize-spec -->
 
 Merge remains an operator/human action unless explicitly delegated.
+
+Delivery completed after independent review at `fa6cf2467858ed84ee5ae05a333ef3557c5635cc`: https://github.com/kunitaya/kiro-sdd-template/pull/8#issuecomment-7900164772
