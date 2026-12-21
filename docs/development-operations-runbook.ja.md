@@ -217,18 +217,24 @@ Kiro native Spec diagnosticsはMarkdown/source lintとは別物です。
 
 ## 6. 公開とレビュー
 
-1つの変更は、同じ専用branchとDraft PRで管理します。
+Specの作成から実装まで同じブランチとPRを使います。各レビュー時点で
+`#sdd-workflow` と `#review` に従います。
 
-Spec-driven workの詳細gateは `.kiro/specs/README.md` と `#review` が正本です。
-運用上は次の順序です。
+1. 対象を公開し、PRがオープンであることと、リポジトリ、ベース、ブランチ、HEADのSHAを確認します。
+2. レビュー依頼が許可されたらDraftをReadyにし、状態とHEADが想定どおりか確認します。
+   すでにReadyの場合はそのままにします。
+3. 設定済みの補助レビューを確認します。このリポジトリではReady化によりCodex Code Reviewと
+   Security Reviewが起動します。それぞれの結果と対象SHAを照合します。未起動のレビューがあれば、
+   `@codex review` または `@codex security review` を、別々のPRコメントにコマンドだけで投稿します。
+   応答でレビューの種類と対象SHAを確認します。処理中や利用不可の状態を正確に記録し、
+   必要な保留条件を守ります。
+4. 指摘を評価し、確認済みのブロッカーを修正して影響範囲を再検証し、該当段階の独立判定を受けます。
+   Ready状態や自動レビュー結果は承認を意味しません。遅れて届いた指摘や後続の変更は
+   `#review` に従って再評価します。
 
-1. review可能なSpecまたはimplementation revisionをpublishする。
-2. 必要なindependent reviewを得る。
-3. BLOCKINGを修正する。
-4. 修正で無効化されたevidenceだけを再検証する。
-5. optional improvementをgate BLOCKINGと混同しない。
-
-automated reviewerは補助evidenceです。quota不足やservice unavailableをPASS扱いしません。
+Spec承認後はKiroのネイティブタスク実行を使い、実装と検証が済んだら実装リビジョンで同じ手順を繰り返します。
+Direct Changeはコードレビューの手順を使い、独立レビューPASS後はSpecのアーカイブを行わず、
+人によるマージに進みます。
 
 ## 7. Review済みSpecをfinalizeする
 
@@ -243,8 +249,10 @@ automated reviewerは補助evidenceです。quota不足やservice unavailableを
   --review-url <independent-pass-url>
 ```
 
-archive/Readyの機械的state transitionと、認識済みpartial stateからの復旧は
-finalizerが管理します。手作業で同じstate transitionを再現しないでください。
+最終化にはオープンかつReadyのPRが必要です。最終化ツールはレビュー済みSpecのアーカイブを公開・確認し、
+続いて完了記録を公開・確認します。ツールはPRをReadyに変更しません。Draftに戻った場合やHEADが
+想定外に変わった場合は状況とレビューの根拠を確認してから同じコマンドを再実行します。
+一部の処理を手作業で再現しないでください。
 
 mergeは明示的に委任されない限りhuman/operator actionです。
 

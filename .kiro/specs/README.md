@@ -33,7 +33,7 @@ Bugfix uses `bugfix.md`; Design-First begins with `design.md` and adds a reconci
 
 `.kiro/specs/` contains only active Specs. After Independent Code / Requirements Review
 PASS and required fixes, the delivery helper moves the Spec to
-`docs/spec-archive/<issue-number>-<slug>/` before the existing Draft PR is made Ready.
+`docs/spec-archive/<issue-number>-<slug>/` on the existing Ready PR.
 Do not maintain a second active `_archive` hierarchy.
 
 ## Starting a Spec
@@ -50,18 +50,19 @@ Do not maintain a second active `_archive` hierarchy.
    reconciliation gates.
 6. Validate Spec format/references, task graph, and applicable Markdown/config checks.
    Record unavailable native diagnostics as unavailable rather than PASS.
-7. Publish the Spec to the owning dedicated branch and the same Draft PR used for the
-   implementation lifecycle.
+7. Publish the Spec on the dedicated branch. Follow `#sdd-workflow` to verify the PR,
+   confirm or set Ready and handle supplemental reviews for that revision.
 8. Obtain Independent Spec Review authorization before implementation.
 9. Start each implementation task through Kiro's native Spec Task Execution UI. A
    supplementary chat prompt may add context after native selection but must not select
    or start another unchecked task.
-10. After implementation/final validation, publish to the same Draft PR and obtain the
-    required Independent Code / Requirements Review.
+10. After implementation and final validation, publish to the same PR. Verify Ready
+    state, handle supplemental reviews for the implementation revision and obtain
+    Independent Code / Requirements Review.
 11. Only after final review/fixes, run `scripts/finalize-spec` with the reviewed commit
     and PASS record. The helper validates the mechanical delivery state, archives the
-    Spec, publishes the archive, transitions the Draft PR to Ready, and records delivery
-    completion. It never decides review approval itself.
+    Spec on the Ready PR, verifies publication and records completion. It never grants
+    approval, changes review readiness or merges.
 
 ## Template use and validation
 

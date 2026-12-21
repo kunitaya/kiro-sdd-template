@@ -25,7 +25,9 @@ tasks.md
     ↓
 Spec format/reference/config validation
     ↓
-Spec publication: commit + push + same Draft PR
+Publish the Spec to the owning PR and verify the head
+    ↓
+Mark the Draft Ready for review or verify existing Ready state
     ↓
 Supplemental automated review, if configured/available
     ↓
@@ -39,7 +41,7 @@ Implementation + focused validation per task
     ↓
 Final automated validation
     ↓
-Implementation publication to the same Draft PR
+Publish implementation to the same PR and verify Ready state and head
     ↓
 Supplemental automated re-review, if configured/available
     ↓
@@ -49,7 +51,7 @@ Required corrections + delta re-review
     ↓
 Fail-closed reviewed mechanical Spec delivery
     ↓
-Archive active Spec + Draft PR Ready
+Publish and verify the archive, then record completion on the Ready PR
     ↓
 HUMAN MERGE GATE
 ```
@@ -90,7 +92,7 @@ Implementation + risk-based validation
     ↓
 Commit / push dedicated branch
     ↓
-Create Draft PR
+Publish the change and mark the PR Ready for review
     ↓
 Supplemental automated review if configured
     ↓
@@ -98,9 +100,7 @@ Independent Code / Requirements Review
     ↓
 Required fixes / delta review
     ↓
-Draft PR Ready
-    ↓
-Human merge
+Human merge (no Spec archive)
 ```
 
 If implementation reveals an unresolved design/semantic decision, stop and promote the change to the appropriate Spec
@@ -170,17 +170,29 @@ requesting it:
 5. record unavailable diagnostics as unavailable rather than PASS;
 6. confirm the dedicated non-main branch/worktree;
 7. commit and push the Spec artifacts;
-8. create or update the owning Draft PR and verify the published state.
+8. create or update the owning PR and verify the published revision and Issue linkage;
+9. follow the review entry procedure below before requesting Independent Spec Review.
 
-The Draft PR is the reviewable delivery surface. The owning PR should include the repository's normal Issue
-linkage/closing keyword. Do not add closing keywords for merely related Issues unless that PR fully satisfies their
-closure criteria.
+Use the normal closing keyword for the owning Issue. Do not close a related Issue unless the PR fully
+satisfies its acceptance criteria.
 
 Creating/updating the PR does not authorize implementation or merge.
 
-## Automated review
+## Review entry and automated review
 
-Automated reviews provide supplemental evidence. Request them at the repository's configured publication checkpoints.
+For each review target (Spec, implementation or Direct Change), verify the open PR, repository, base, branch
+and published head. When authorized to submit it for review, mark a Draft Ready and confirm the same head.
+Ready requests review. It grants no approval, implementation, delivery or merge authority.
+
+In this repository Ready triggers Codex Code Review and Security Review. Adopters use their configured services.
+If the PR is already Ready, keep it Ready. Inspect each service for the intended revision and request missing
+reviews through the configured integration. A push alone proves nothing about review coverage. Never toggle
+Draft to rerun a service. Keep an earlier result attributed to its original revision.
+
+Handle supplemental results before the applicable independent decision. Record each service, revision, status
+and disposition. Follow any required project holds. A changed target needs fresh coverage for affected claims.
+For record-only deltas, inspect the actual difference under `#review` and retain applicable prior evidence.
+
 Retrieve the actual status and findings for the relevant revision. Distinguish these states:
 
 1. **pending** — review has not completed for the current relevant revision;
@@ -245,7 +257,7 @@ revision. Missing/unrun required validation is a reported gap, not PASS.
 ## One Issue, one branch, one PR
 
 Normally one change owns one GitHub Issue, one dedicated branch/worktree, and one PR. Spec and implementation remain
-in the same Draft PR so reviewers can follow requirement -> design -> implementation history.
+in the same PR so reviewers can follow requirement -> design -> implementation history.
 
 If the repository deliberately uses another mapping, document it explicitly without weakening branch/review safety.
 
@@ -262,7 +274,10 @@ Use:
 ```
 
 The helper never decides review approval. It fail-closes unless reviewed state, branch/PR state, required checkboxes,
-Git safety controls, and archive/Ready ordering are satisfied. `--check` is read-only preflight.
+Git safety controls and an open Ready PR are verified. `--check` is read-only preflight. The helper verifies
+PR identity, readiness and head around publication. It publishes the archive, then the completion record.
+It never sets Ready. If the PR reverts to Draft or the head changes unexpectedly, inspect the delta and
+reconcile the review prerequisites before retrying.
 
 A final-review checkbox may be recorded mechanically after PASS when repository policy explicitly allows that
 marker-only update; such recording does not alter the reviewed implementation. Keep exactly the marker/checkpoint
@@ -271,7 +286,7 @@ shape expected by the repository helper rather than duplicating final-review/fin
 The finalization helper is outside native implementation task execution: do not run it via `Start Task` /
 `Run all Tasks`, and do not recreate the active Spec after it archives the Spec. On a fail-closed finalization error,
 fix the reported prerequisite and rerun the same operation; do not bypass it with force/reset or a manual partial
-imitation of the archive/Ready sequence.
+imitation of the archive and completion sequence.
 
 Merge into `main` remains the human/operator gate unless explicitly delegated. Review PASS, Ready state, or successful
 finalization never implicitly authorizes merge.

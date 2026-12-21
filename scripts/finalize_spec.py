@@ -99,10 +99,11 @@ def pr_state(repository: str, number: int) -> dict:
     )
 
 
-def check_pr(pr: dict, branch: str, repository: str) -> None:
+def check_pr(pr: dict, branch: str, repository: str, number: int) -> None:
     owner, name = repository.split("/", 1)
     if (
-        pr["state"] != "OPEN"
+        pr["number"] != number
+        or pr["state"] != "OPEN"
         or pr["baseRefName"] != BASE_BRANCH
         or pr["headRefName"] != branch
         or pr["headRepository"]["name"] != name
@@ -111,6 +112,8 @@ def check_pr(pr: dict, branch: str, repository: str) -> None:
         raise Blocked(
             f"Expected an open, same-repository Issue PR targeting {BASE_BRANCH}."
         )
+    if pr.get("isDraft") is not False:
+        raise Blocked("Expected a Ready PR. Resolve its review state before delivery.")
 
 
 def remote_check(branch: str, repository: str) -> None:
@@ -302,18 +305,15 @@ def finalize(args: argparse.Namespace) -> None:
         raise Blocked("Changes since review are not this helper's exact mechanical delivery.")
 
     pr = pr_state(repository, args.pr)
-    check_pr(pr, branch, repository)
+    check_pr(pr, branch, repository, args.pr)
     remote = git("ls-remote", "origin", f"refs/heads/{branch}").split()
     if not remote or remote[0] != pr["headRefOid"]:
         raise Blocked("PR and remote branch differ; retry after resolving the remote state.")
+    git("merge-base", "--is-ancestor", args.reviewed_commit, pr["headRefOid"])
     git("merge-base", "--is-ancestor", pr["headRefOid"], "HEAD")
-    if tree(pr["headRefOid"]) not in states:
+    remote_tree = tree(pr["headRefOid"])
+    if remote_tree not in states:
         raise Blocked("Remote branch has unrecognized changes.")
-    if not pr["isDraft"] and tree(pr["headRefOid"]) in (
-        baseline,
-        outside | reviewed_spec,
-    ):
-        raise Blocked("PR was made Ready before archive publication; inspect manually.")
 
     changed = (
         git("diff", "--cached", "--name-only", "-z").split("\0")
@@ -330,8 +330,12 @@ def finalize(args: argparse.Namespace) -> None:
     current = working_spec(source, target)
     if current not in (original_spec, reviewed_spec, moved_spec, archived_spec, done_spec):
         raise Blocked("Local Spec differs from the reviewed files or expected delivery state.")
-    if current == done_spec and pr["isDraft"]:
-        raise Blocked("Completion record exists while PR is Draft; inspect manually.")
+
+    archive_tree = outside | archived_spec
+    if current == done_spec and remote_tree not in (archive_tree, done_tree):
+        raise Blocked("Completion requires a published archive.")
+    if head == done_tree and current != done_spec:
+        raise Blocked("Local changes would undo a completed delivery.")
 
     if args.check:
         print("READY: mechanical delivery can run; review approval was supplied by the caller.")
@@ -345,7 +349,20 @@ def finalize(args: argparse.Namespace) -> None:
         print(f"DONE: Spec delivery for PR #{args.pr} was already published; no changes.")
         return
 
-    def publish(message: str) -> None:
+    def verify_ready_head(expected: str, local: str) -> None:
+        observed = pr_state(repository, args.pr)
+        check_pr(observed, branch, repository, args.pr)
+        if observed["headRefOid"] != expected:
+            raise Blocked("PR head changed or is unconfirmed. Inspect before retrying.")
+        if (
+            git("symbolic-ref", "--quiet", "--short", "HEAD") != branch
+            or git("rev-parse", "HEAD") != local
+        ):
+            raise Blocked("Local branch or HEAD changed during PR verification.")
+
+    def publish(
+        message: str, expected_remote: str, expected_tree: dict[str, tuple[str, str]]
+    ) -> str:
         if git("symbolic-ref", "--quiet", "--short", "HEAD") != branch:
             raise Blocked("Branch changed during delivery.")
         remote_check(branch, repository)
@@ -365,43 +382,33 @@ def finalize(args: argparse.Namespace) -> None:
         if paths:
             git("add", "--", *paths)
         staged = tree(git("write-tree"))
-        if staged not in (outside | archived_spec, done_tree):
+        if staged != expected_tree:
             raise Blocked("Staged tree is not the expected mechanical archive/completion.")
         git("diff", "--cached", "--check")
         if git("diff", "--cached", "--name-only"):
             git("commit", "-m", message)
-        if tree("HEAD") != staged or git("status", "--porcelain"):
+        revision = git("rev-parse", "HEAD")
+        if tree(revision) != staged or git("status", "--porcelain"):
             raise Blocked("Commit/hooks changed the expected tree; inspect before publication.")
-        git("push", "origin", f"HEAD:refs/heads/{branch}")
-        observed = pr_state(repository, args.pr)
-        check_pr(observed, branch, repository)
-        if observed["headRefOid"] != git("rev-parse", "HEAD"):
-            raise Blocked("PR has not confirmed the pushed revision; rerun the same command.")
+        verify_ready_head(expected_remote, revision)
+        if revision != expected_remote:
+            git("push", "origin", f"{revision}:refs/heads/{branch}")
+            verify_ready_head(revision, revision)
+        return revision
 
     if current in (original_spec, reviewed_spec):
         Path(target).parent.mkdir(parents=True, exist_ok=True)
         if Path(target).exists():
             raise Blocked("Archive destination already exists.")
         Path(source).rename(target)
+    archive_head = pr["headRefOid"]
     if current != done_spec:
         atomic_write(Path(target, "tasks.md"), reviewed)
-
-    publish(f"docs: archive completed Spec {args.spec}")
-    observed = pr_state(repository, args.pr)
-    check_pr(observed, branch, repository)
-    if observed["headRefOid"] != git("rev-parse", "HEAD"):
-        raise Blocked("PR changed before Ready transition.")
-    if observed["isDraft"]:
-        run("gh", "pr", "ready", str(args.pr), "--repo", repository)
-    observed = pr_state(repository, args.pr)
-    check_pr(observed, branch, repository)
-    if observed["isDraft"] or observed["headRefOid"] != git("rev-parse", "HEAD"):
-        raise Blocked("Ready transition not confirmed; completion remains unchecked.")
-
-    atomic_write(Path(target, "tasks.md"), completed)
-    publish(f"docs: record completed Spec delivery {args.spec}")
-    if pr_state(repository, args.pr)["isDraft"]:
-        raise Blocked("PR returned to Draft during publication; inspect manually.")
+        archive_head = publish(
+            f"docs: archive completed Spec {args.spec}", archive_head, archive_tree
+        )
+        atomic_write(Path(target, "tasks.md"), completed)
+    publish(f"docs: record completed Spec delivery {args.spec}", archive_head, done_tree)
     print(f"DONE: Spec archived, published, and PR #{args.pr} Ready. Merge remains manual.")
 
 
