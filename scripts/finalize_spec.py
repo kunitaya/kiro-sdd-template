@@ -349,11 +349,16 @@ def finalize(args: argparse.Namespace) -> None:
         print(f"DONE: Spec delivery for PR #{args.pr} was already published; no changes.")
         return
 
-    def verify_ready_head(expected: str) -> None:
+    def verify_ready_head(expected: str, local: str) -> None:
         observed = pr_state(repository, args.pr)
         check_pr(observed, branch, repository, args.pr)
         if observed["headRefOid"] != expected:
             raise Blocked("PR head changed or is unconfirmed. Inspect before retrying.")
+        if (
+            git("symbolic-ref", "--quiet", "--short", "HEAD") != branch
+            or git("rev-parse", "HEAD") != local
+        ):
+            raise Blocked("Local branch or HEAD changed during PR verification.")
 
     def publish(
         message: str, expected_remote: str, expected_tree: dict[str, tuple[str, str]]
@@ -382,13 +387,13 @@ def finalize(args: argparse.Namespace) -> None:
         git("diff", "--cached", "--check")
         if git("diff", "--cached", "--name-only"):
             git("commit", "-m", message)
-        if tree("HEAD") != staged or git("status", "--porcelain"):
-            raise Blocked("Commit/hooks changed the expected tree; inspect before publication.")
         revision = git("rev-parse", "HEAD")
-        verify_ready_head(expected_remote)
+        if tree(revision) != staged or git("status", "--porcelain"):
+            raise Blocked("Commit/hooks changed the expected tree; inspect before publication.")
+        verify_ready_head(expected_remote, revision)
         if revision != expected_remote:
-            git("push", "origin", f"HEAD:refs/heads/{branch}")
-            verify_ready_head(revision)
+            git("push", "origin", f"{revision}:refs/heads/{branch}")
+            verify_ready_head(revision, revision)
         return revision
 
     if current in (original_spec, reviewed_spec):

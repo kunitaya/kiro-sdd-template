@@ -95,8 +95,8 @@ class DeliveryTests(unittest.TestCase):
             self.head = str(len(self.trees)) * 40
             self.trees[self.head] = dict(self.files)
         elif args[0] == "push":
-            self.assertEqual(args, ("push", "origin", f"HEAD:refs/heads/{self.branch}"))
-            self.remote = self.head
+            self.assertEqual(args, ("push", "origin", f"{self.head}:refs/heads/{self.branch}"))
+            self.remote = args[2].split(":")[0]
             self.pushes.append(self.remote)
         elif args[0] not in {"merge-base", "diff", "ls-files", "status", "add"}:
             self.fail(f"Unexpected Git invocation {args}")
@@ -158,6 +158,24 @@ class DeliveryTests(unittest.TestCase):
         with self.assertRaises(helper.Blocked):
             helper.finalize(self.args)
         self.assertFalse(self.pushes)
+
+    def assert_local_drift_stops_push(self, previous_pushes):
+        def read_pr(*_):
+            if len(self.pushes) == previous_pushes and len(self.writes) == previous_pushes + 1:
+                self.head = "f" * 40
+            return self.pr_state()
+
+        self.observe.side_effect = read_pr
+        with self.assertRaisesRegex(helper.Blocked, "Local branch or HEAD"):
+            helper.finalize(self.args)
+        self.assertEqual(len(self.pushes), previous_pushes)
+        self.assertNotEqual(self.remote, "f" * 40)
+
+    def test_local_head_moves_while_checking_pr_before_archive(self):
+        self.assert_local_drift_stops_push(0)
+
+    def test_local_head_moves_while_checking_pr_before_completion(self):
+        self.assert_local_drift_stops_push(1)
 
     def test_draft_after_archive_stops_completion_and_retry_resumes(self):
         def read_pr(*_):
