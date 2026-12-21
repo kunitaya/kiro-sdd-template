@@ -18,6 +18,7 @@ GitHub Issue: #10
 Branch: feat/10-portable-agent-decisions
 Allowed modification scope:
 - .kiro/specs/10-portable-agent-decisions/ and docs/spec-archive/10-portable-agent-decisions/
+- scripts/finalize_spec.py and tests/test_finalize_spec.py for the review order correction
 - AGENTS.md and the eight .kiro/steering/ files identified in design.md
 - templates/kiro-task-prompt.md, .kiro/specs/_templates/tasks.md and .kiro/specs/README.md
 - docs/setup.md, docs/setup.ja.md, docs/development-operations-runbook.md,
@@ -35,7 +36,8 @@ The main root may be referenced only for baseline comparison unless explicitly a
 
 - [Issue #10](https://github.com/kunitaya/kiro-sdd-template/issues/10) defines scope and acceptance.
 - The approved design applies SOLID, DRY, KISS and YAGNI to all work. Sufficiency evaluates the result.
-- `AGENTS.md`, the applicable steering and `.kiro/specs/README.md` at `54cf3ec` govern this change.
+- `AGENTS.md`, the applicable steering and `.kiro/specs/README.md` at `54cf3ec` govern this change
+  subject to the operator-approved review order in #10.
 
 ## Glossary
 
@@ -131,6 +133,23 @@ together. Apply Tier 1 depth to the affected boundaries only.
 4. THE author SHALL inspect proposed public content including Spec, archive, PR and review records for private
    identifiers, internal links, real incidents, prompts, infrastructure details and secrets before publication.
 
+### Requirement 6: Ready triggers review before delivery
+
+**User Story:** As a maintainer, I want review of the published change before the Spec is archived.
+
+#### Acceptance Criteria
+
+1. WHEN publishing a review target, THE owner SHALL make the PR Ready before configured supplemental reviews
+   and the applicable independent review. For an already-Ready PR, verify coverage of the current revision and
+   request missing reviews without toggling Draft. Track each service separately.
+2. THE workflow SHALL keep Spec authorization, final independent review and merge separate. After final PASS and
+   required corrections, verify mechanical archival and completion before human merge. Direct Change has no archive.
+3. THE finalizer SHALL require an open Ready PR on the expected branch, repository, base and revision throughout
+   delivery, including preflight and recovery. Preserve branch, hook, evidence, tree and retry safeguards. Never
+   change PR readiness or merge.
+4. THE change SHALL reconcile the lifecycle, templates and operator instructions, and exercise success, refusal,
+   interruption and repeat delivery against the actual helper. A partial review cannot complete the Issue gate.
+
 ## Requirement Source Traceability
 
 | Native criteria | Source |
@@ -144,6 +163,7 @@ together. Apply Tier 1 depth to the affected boundaries only.
 | 4.3–4.4 | #10 Proposed changes 1 and 4 and the prior-conversation case |
 | 5.1–5.2 | #10 Behavioral acceptance cases and Done when |
 | 5.3–5.4 | #10 Done when and Boundaries, documentation policy |
+| 6.1–6.4 | #10 operator-approved correction to review order, including Direct Change and recovery |
 
 ## Invariant inventory
 
@@ -153,6 +173,7 @@ together. Apply Tier 1 depth to the affected boundaries only.
 | I2 | Evidence and approval stay tied to their actual scope. | False completion | Verification, review and task checkpoints. Handoff fields are partial. |
 | I3 | Independent gates, native starts, ordered delivery and human merge remain distinct. | Self-approval or accidental release | SDD workflow, native task guidance, Git hooks and finalizer. |
 | I4 | Reusable policy stays current, portable and safe to publish. | Drift or disclosure | Documentation policy and #10. No systematic fresh-entry check yet. |
+| I5 | Ready precedes review and stays distinct from merge. | Premature or blocked delivery | Current workflow and helper place Ready after archival. Requirement 6 corrects this. |
 
 ## Dependencies and sequencing
 
@@ -164,7 +185,7 @@ and behavioral checks. Spec approval is required before implementation.
 ## Out of scope
 
 No new mandatory tools, agents, models, review layers, automation, deployments or service plans. No changes to
-scripts, permissions, prior archives, historical publications or other repositories. No automatic merge.
+other scripts, permissions, prior archives, historical publications or other repositories. No automatic merge.
 
 ## Open questions / conflicts
 

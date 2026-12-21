@@ -2,9 +2,8 @@
 
 ## Overview
 
-Use Quick Spec with Standard reconciliation inside Independent Spec Review. The plan changes policy and examples.
-The current repository rules govern execution. Respect every actual external hold. No live service is needed for
-the synthetic cases.
+Reconcile this Standard Quick Spec in Independent Spec Review. The operator approved the review order change
+in #10. Respect external holds. The synthetic cases require no live service.
 
 ## Task Dependency Graph
 
@@ -14,32 +13,43 @@ the synthetic cases.
     { "wave": 1, "tasks": [1] },
     { "wave": 2, "tasks": [2] },
     { "wave": 3, "tasks": [3] },
-    { "wave": 4, "tasks": [4] }
+    { "wave": 4, "tasks": [4] },
+    { "wave": 5, "tasks": [5] }
   ]
 }
 ```
 
-Task 2 establishes the owners referenced by Task 3. Task 4 follows the integrated entry points. Within each task,
-independent path checks can run in parallel. Serialize shared edits and progress updates. Do not run across an
-unmet gate.
+Task 2 fixes the review order first. Task 3 builds on those same lifecycle sections. Task 4 applies the owners
+defined by Task 3 and Task 5 validates the integrated entry points. Serialize edits to shared files.
 
 ## Tasks
 
-- [x] 1. IMPLEMENTATION-AUTHORIZATION GATE
+- [ ] 1. IMPLEMENTATION-AUTHORIZATION GATE
   - Obtain an independent decision covering the published requirements, design, invariants and plan for #10.
   - Record the reviewed revision, URL and explicit authorization. Resolve blockers and synchronize this checkbox
     and the authorization checkpoint in one update. Neither author checks nor automated reviews grant approval.
 
-- [ ] 2. Make proportionate decisions reachable across roles
-  - Depends on Task 1. External dependency: required workspace readiness and native start for this task.
+- [ ] 2. Put Ready before review and preserve reviewed delivery
+  - Depends on Task 1. The operator explicitly authorized only this correction through
+    GitHub after independent reapproval, excepting local READY, Git hooks and native task start for this work.
+    Do not claim those events. No other implementation task, archival or merge is authorized by this exception.
+  - Align the SDD and execution guidance, Spec README, tasks template and both runbooks. Change only the
+    finalizer's readiness and publication checks. Preserve marker, tree and recovery contracts.
+  - Exercise the real helper with controlled dependencies, including Ready, Draft, head and identity drift,
+    retry and repeat delivery. Check Spec and Direct Change order, references, Markdown and language parity.
+    Obtain a bounded independent implementation review. Leave the final Issue gate open.
+  - _Requirements: 3.1, 3.4, 4.2, 5.3, 5.4, 6.1, 6.2, 6.3, 6.4_
+
+- [ ] 3. Make proportionate decisions reachable across roles
+  - Depends on Task 2. External dependency: required workspace readiness and native start for this task.
   - Establish the principles and authority boundaries, route each affected role and consolidate the decision
-    procedures in the eight owners in design.md. Preserve scope, independent gates, existing controls and order.
+    procedures in the eight owners in design.md. Preserve independent gates and the order established by Task 2.
   - Verify every changed rule against its prior meaning, owner and consumer path. Test an explicit hold, a
     conflicting review and a claim whose evidence has expired. Check both unnecessary work and missing safeguards.
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 2.1, 2.2, 2.3, 2.4, 3.1, 3.2, 3.3, 3.4, 4.2, 4.3, 4.4, 5.4_
 
-- [ ] 3. Carry decisions through real entry points
-  - Depends on Task 2. External dependency: required workspace readiness and native start for this task.
+- [ ] 4. Carry decisions through real entry points
+  - Depends on Task 3. External dependency: required workspace readiness and native start for this task.
   - Align the prompt, task template, Spec entry guidance and affected setup and operations pairs. Supply a
     sample brief, correction and follow-up. Preserve the native graph, checkboxes and delivery markers.
   - Inspect installed templates and available diagnostics before revising the template. Trace a handoff through
@@ -47,8 +57,8 @@ unmet gate.
     Compare both language versions and check for repeated rules or an implied new authorization path.
   - _Requirements: 1.1, 1.2, 2.1, 2.2, 2.3, 2.4, 3.1, 3.2, 4.1, 4.2, 4.3, 4.4, 5.3, 5.4_
 
-- [ ] 4. Publish reusable decision cases and verify the integrated guidance
-  - Depends on Task 3. External dependency: required workspace readiness and native start for this task.
+- [ ] 5. Publish reusable decision cases and verify the integrated guidance
+  - Depends on Task 4. External dependency: required workspace readiness and native start for this task.
   - Add the nine synthetic cases in `docs/agent-decision-cases.md` with inputs, expected action, failure and
     deciding reference. Keep observations in the Spec or PR.
   - Trace all nine through both profiles in design.md. Record the tested revision, method and 18 results or
@@ -64,50 +74,52 @@ unmet gate.
 | Task | Verified result and evidence | Remaining work |
 | --- | --- | --- |
 | Spec | Baseline `54cf3ec` includes #7 via #8. No pending dependency on #9. | See the publication and review records below. |
-| 1 | [Independent Spec Review](https://github.com/kunitaya/kiro-sdd-template/pull/11#issuecomment-7901355792) granted PASS and authorized implementation at `ac3722428aabd6ae6c0305c71e342b792e9a42b4`. | No implementation started. Confirm workspace readiness and a native Kiro start before execution. |
+| Prior gate | [Original PASS](https://github.com/kunitaya/kiro-sdd-template/pull/11#issuecomment-7901355792) at `ac3722428aabd6ae6c0305c71e342b792e9a42b4`. | Superseded for implementation by the material change to the order and scope. |
+| 1 | Reopened for Requirement 6. Previous unstarted Tasks 2–4 are now 3–5. | Review the revised Spec before Task 2. |
 
 On resume confirm authority and workspace, compare actual state to recorded evidence and continue only outstanding
 work. Keep evidence tied to its original target. A checked authorization gate does not start a task.
 
 ### Validation scope
 
-Use focused checks with each task and integrate across role boundaries in Task 4. Retain results on unchanged
+Use focused checks with each task and integrate across role boundaries in Task 5. Retain results on unchanged
 claims. Recheck missing or invalidated evidence and mandatory gates. No application code or deployment is in scope.
 
 ### Automated validation
 
 Spec checks use the installed Kiro feature-format validators offline and the bundled Markdownlint 0.42.2
-engine with the repository configuration. Structural checks cover the four task waves, unique delivery markers,
-all 20 acceptance criteria, owner paths and public content. The editor UI, native task recognition, scheduling
+engine with the repository configuration. Structural checks cover the five task waves, unique delivery markers,
+all 24 acceptance criteria, owner paths and public content. The editor UI, native task recognition, scheduling
 and hook events remain unverified. No implementation or acceptance walkthrough is claimed.
 
 ### Delivery checkpoints
 
 - Owning Issue: [#10](https://github.com/kunitaya/kiro-sdd-template/issues/10)
-- Draft PR: [#11](https://github.com/kunitaya/kiro-sdd-template/pull/11) against `main`.
+- PR: [#11](https://github.com/kunitaya/kiro-sdd-template/pull/11) against `main`.
 
 #### Spec publication and independent approval
 
 - [x] Complete the Quick Spec artifacts and metadata.
 - [x] Check format, references, graph, Markdown and configuration. Record unavailable diagnostics.
-- [x] Publish the Spec on the dedicated branch and verify the Draft PR and owning Issue.
-- [x] Handle configured supplemental review and record its actual state.
-- [x] Obtain independent implementation authorization and synchronize Task 1.
+- [x] Verify the Spec publication, branch, Ready PR and owning Issue.
+- [ ] Handle configured supplemental review and record its actual state.
+- [ ] Obtain independent implementation authorization and synchronize Task 1.
 
 Verified the four original Spec files at `0c27e7ebede5157882d50f02641a341a101d5f11` on Draft PR #11, linked to #10.
-The operator authorized GitHub publication of this Spec and its review record. Local Git hooks did not run.
-Branch updates use the expected parent SHA, an explicit path check and a non-force update.
+The operator explicitly permitted GitHub publication without local Git hooks for the original Spec and review
+record. This addresses the authority question in the [finding][publication].
+The hooks did not run. Expected-parent and path checks were additional controls and did not execute the hooks.
+Both supplemental reviews [completed](https://github.com/kunitaya/kiro-sdd-template/pull/11#issuecomment-7901817411)
+at `1065f6e` after the operator requested Ready. That evidence covers the original revision only.
 
-At `0c27e7e`, GitHub showed no review requests, submissions, review comments, commit statuses or PR workflow runs.
-No supplemental reviewer was identified for this Draft checkpoint. The status check is complete. Supplemental
-review remains unconfirmed and supplies no PASS.
+[publication]: https://github.com/kunitaya/kiro-sdd-template/pull/11#discussion_r4997047184
 
 #### Implementation and validation
 
 - [ ] Confirm workspace readiness before native task execution.
 - [ ] Complete authorized implementation tasks with sufficient evidence.
 - [ ] Record final validation, revision, reused evidence and limitations.
-- [ ] Publish implementation on the same branch and Draft PR and handle applicable supplemental reviews.
+- [ ] Publish implementation on the same branch and Ready PR and handle applicable supplemental reviews.
 
 #### Independent review and final delivery
 
@@ -115,4 +127,4 @@ review remains unconfirmed and supplies no PASS.
 - [ ] Finalize reviewed Spec delivery using the repository helper. <!-- finalize-spec -->
 
 Use `scripts/finalize-spec` with the full reviewed revision and decision URL after final PASS. Keep finalization
-outside the task graph. Preserve the Draft until archival and leave merge to the operator.
+outside the task graph. Verify the Ready PR before archival, confirm completion and leave merge to the operator.

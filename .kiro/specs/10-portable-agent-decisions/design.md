@@ -18,9 +18,10 @@ or mandating a checklist for every edit.
 
 ### Refactoring Invariant Declaration
 
-Preserve I1–I4 in `requirements.md`. Changes move explanations, broaden routing and add decisions where absent.
+Preserve I1–I5 in `requirements.md`. Changes move explanations, broaden routing and add decisions where absent.
 Keep explicit stops, scope, independent gates, branch safety, native task semantics, evidence attribution,
-delivery markers and archive-before-Ready order. No executable, API, schema, permission or performance change.
+and delivery markers. Requirement 6 changes the Ready precondition and removes the transition from the helper.
+Keep its command interface and the archive and completion tree formats unchanged.
 Reconcile moved rules by meaning, including qualifiers and examples that convey essential limits.
 
 ## Components and Interfaces
@@ -75,6 +76,23 @@ Fix a conflict (A), supply a missing decision (B), or restore the delivery path 
 supported. Fix only the brief and routing if the existing policy suffices. Contrast unchanged and changed inputs
 from a fresh handoff. Keep durable guidance current and avoid requiring old incident histories.
 
+### Review order and delivery
+
+The publisher verifies the review target, marks a Draft Ready once, then checks the configured supplemental
+reviewers for that revision before independent review. This repository uses Codex Code Review and Security
+Review. If already Ready, check each service and request missing coverage through the configured integration.
+Do not assume a push starts a review. Record pending or unavailable service separately under the existing
+supplemental policy. Address confirmed blockers. Reassess late findings and changed evidence against the
+reviewed revision. Use the same PR for implementation and repeat the review sequence on its actual target.
+
+After independent Code / Requirements Review PASS, `scripts/finalize_spec.py` checks explicit non-Draft state
+alongside PR identity. Preserve the verified remote SHA at entry and recheck it before each push. Only recognize
+the existing reviewed and mechanical delivery states. Verify Ready and the resulting head after each push.
+Remove the helper's Ready mutation. If state drifts, stop, inspect the published and local states and resume
+only after the owner restores the prerequisites. Do not claim completion from a local marker or an unconfirmed
+push. The archive and completion record remain separate, recoverable publications. Direct Change uses the same
+review entry and independent code decision, then goes to human merge without Spec delivery.
+
 ## Data Models
 
 Only existing Markdown records and native Spec metadata are used. There is no new persistence layer.
@@ -107,11 +125,14 @@ Only existing Markdown records and native Spec metadata are used. There is no ne
 | --- | --- | --- | --- |
 | Authorized scope | Separate external hold | Continue independent local work | Explicit hold still binds the external step |
 | Interrupted | Worker resumes | Reconcile before continuing | Check current authority, target, diff, results and remaining work |
-| Published Spec | Independent authorization | Eligible for native start | Record revision and synchronize Task 1 with the gate |
+| Draft | Publish review target | Ready for review | Verify the intended head before and after transition |
+| Ready | New review target | Check supplemental reviews, then independent review | Match service and revision |
+| Reviewed Spec | Independent authorization | Eligible for native start | Record revision and synchronize Task 1 with the gate |
 | Native work | Missing required verification | Gate stays open | Identify the missing proof and stop the dependent step |
 | PASS | Record-only change | Carry applicable decision forward | Verify actual delta and existing delivery constraints |
 | PASS | Changed behavior or false premise | Reassess affected scope | Reopen for a material invalidation |
-| Final PASS | Reviewed delivery | Archive, Ready, record completion | Existing helper and human merge boundary |
+| Final PASS on Ready PR | Reviewed delivery | Archive, verify, record completion | Recheck PR identity, state and revision |
+| Delivery in progress | PR reverts to Draft or head changes | Stop without further publication | Inspect before retry |
 
 ## Correctness Properties
 
@@ -134,6 +155,12 @@ The same substantiated blocker prevents PASS regardless of votes. A new commit a
 
 **Validates: Requirements 4.3, 4.4, 5.1, 5.2, 5.3, 5.4**
 A fresh reader can find and apply the correction through ordinary entry points in both adoption profiles.
+
+### Property 5: Ready cannot substitute for approval
+
+**Validates: Requirements 6.1, 6.2, 6.3, 6.4**
+Draft prevents delivery. Ready permits review. Only the reviewed, authorized tree and its mechanical delivery
+states may advance through the finalizer. It cannot promote or merge a PR.
 
 ### Adversarial counterexample matrix
 
@@ -169,7 +196,10 @@ Record unavailable checks and their impact. Preserve original evidence for uncha
 
 ### Unit Tests
 
-Use a focused document inspection for each decision and receiving role. No executable unit changes are planned.
+Use a focused document inspection for each decision and receiving role. Exercise the actual finalizer
+with controlled Git, GitHub and filesystem boundaries in `tests/test_finalize_spec.py`. Cover Ready and Draft
+preflight, publication, wrong identity or head, interrupted delivery, recovery and idempotence. Assert that
+the helper never invokes a Ready or merge operation. Keep live delivery out of tests.
 
 ### Property-Based Tests
 
